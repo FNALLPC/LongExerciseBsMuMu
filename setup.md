@@ -4,39 +4,46 @@ title: Setup
 
 # Run exercises in cmslpc
 
-Open a terminal/console, connect to cmslpc-el9 and prepare your working area:
+Open a terminal/console and connect to cmslpc-el9:
 
 ~~~
-kinit username@FNAL.GOV
-ssh -L localhost:8888:localhost:8888 <YOUR USERNAME>@cmslpc-el9.fnal.gov
+kinit <YOUR USERNAME>@FNAL.GOV
+ssh -XY <YOUR USERNAME>@cmslpc-el9.fnal.gov
 ~~~
 {: .language-bash}
 
-
-If you haven't done it yet, go to your `nobackup` area (`/uscms_data/d3/<YOUR USERNAME>/`) and create a folder for the CMSDAS exercises. Once you are there you can setup the CMSSW environment and clone our repository:
+If you haven't done it yet, go to your `nobackup` area (`/uscms_data/d3/<YOUR USERNAME>/`) and create a folder for the CMSDAS exercises. Once you are there you can set up the CMSSW environment and clone our repository:
 
 ~~~
-cmsrel CMSSW_14_1_0_pre4
-cd CMSSW_14_1_0_pre4/src
+cmsrel CMSSW_14_0_7
+cd CMSSW_14_0_7/src
 cmsenv
 
-git clone git@github.com:FNALLPC/MDS_CMSDAS.git -b 2026
-cd MDS_CMSDAS 
-~~~
-
-## Useful tips
-
-You can make an `alias` for that command in your `~/.bashrc` file
-~~~
-alias sourcelcg='source /cvmfs/sft.cern.ch/lcg/views/LCG_105/x86_64-el9-gcc11-opt/setup.sh'
+git clone -b 2027 https://github.com/FNALLPC/LongExerciseBsMuMu.git
+cd LongExerciseBsMuMu
 ~~~
 {: .language-bash}
-then you can just do 
+
+Each time you log in again, go back to that folder and run `cmsenv`.
+
+# Check that it works
+
+Run the first fit of Task 2. It takes a few seconds and writes the plot `task_2_1.png`:
+
 ~~~
-sourcelcg
+python3 task_2_1.py
 ~~~
-after you login.
 {: .language-bash}
 
+# Reading the input files
+
+All of the input root files are in the cmsdas EOS space.  NEVER EVER EVER attempt to access them (`mv`, `cp`, `rm`, etc.), or even list them (`ls`, tab-completing file names) using any path that starts with `/eos/uscms/...`.  Always use the FNAL redirector, and [xrootd wrapper commands](https://www.uscms.org/uscms_at_work/computing/LPC/usingEOSAtLPC.shtml) to manipulate them:
+
+~~~
+root://cmseos.fnal.gov//store/user/cmsdas/2027/long_exercises/BsToMuMu/
+~~~
+{: .output}
+
+In PyROOT, open them with `ROOT.TFile.Open("root://...")`.
 
 {% include links.md %}
