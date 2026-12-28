@@ -1,4 +1,7 @@
-# Column indices for effyield table (mirrors enum in common.h)
+# Location of the input files (always read EOS through the redirector, never through /eos)
+INPUT_PATH = "root://cmseos.fnal.gov//store/user/cmsdas/2027/long_exercises/BsToMuMu/"
+
+# Column indices for effyield table (same order as in effyield.csv)
 Category       =  0
 Eff_bsmmMc     =  1; dEff_bsmmMc     =  2
 Eff_bdmmMc     =  3; dEff_bdmmMc     =  4

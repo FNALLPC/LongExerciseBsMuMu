@@ -1,4 +1,5 @@
 import ROOT
+from common import INPUT_PATH
 
 def task_2_2():
     category = 0
@@ -7,7 +8,7 @@ def task_2_2():
     wgt = ROOT.RooRealVar("wgt", "", 1., 0., 1000.)
     rds_data = ROOT.RooDataSet("rds_data", "", ROOT.RooArgSet(m, wgt), "wgt")
 
-    fin = ROOT.TFile("root://cmseos.fnal.gov//store/user/cmsdas/2025/long_exercises/long-ex-bs-mumu/bupsikData.root")
+    fin = ROOT.TFile.Open(INPUT_PATH + "bupsikData.root")
     tin = fin.Get("bupsikData")
 
     cate_t = ROOT.std.vector('unsigned int')(1)

@@ -1,4 +1,5 @@
 import ROOT
+from common import INPUT_PATH
 
 def task_2_1():
     cate_t = 0
@@ -7,7 +8,7 @@ def task_2_1():
     cate = ROOT.RooRealVar("cate", "", -1, 20)
 
     # B -> J/psi K MC
-    fin = ROOT.TFile("root://cmseos.fnal.gov//store/user/cmsdas/2025/long_exercises/long-ex-bs-mumu/bupsikMc.root")
+    fin = ROOT.TFile.Open(INPUT_PATH + "bupsikMc.root")
     tin = fin.Get("bupsikMc")
 
     rds_mc = ROOT.RooDataSet("rds_mc", "rds_mc", tin, ROOT.RooArgSet(cate, m))
@@ -55,7 +56,7 @@ def task_2_1():
     leg.SetFillStyle(0)
     leg.SetLineWidth(0)
     leg.SetHeader("Category %d" % cate_t)
-    leg.AddEntry(frame.findObject("t_rds_mc"), "Simluation", "EP")
+    leg.AddEntry(frame.findObject("t_rds_mc"), "Simulation", "EP")
     leg.AddEntry(frame.findObject("t_pdf_sig"), "Fit", "L")
     leg.Draw()
 

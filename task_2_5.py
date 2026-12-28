@@ -1,4 +1,5 @@
 import ROOT
+from common import INPUT_PATH
 
 def task_2_5():
     cate = 0
@@ -9,7 +10,7 @@ def task_2_5():
     rds_mc   = ROOT.RooDataSet("rds_mc",   "", ROOT.RooArgSet(m))
 
     # --- Read Bs->J/psi phi data ---
-    fin = ROOT.TFile("root://cmseos.fnal.gov//store/user/cmsdas/2025/long_exercises/long-ex-bs-mumu/bspsiphiData.root")
+    fin = ROOT.TFile.Open(INPUT_PATH + "bspsiphiData.root")
     tin = fin.Get("bspsiphiData")
 
     cate_t = ROOT.std.vector('unsigned int')(1)
@@ -31,7 +32,7 @@ def task_2_5():
     fin.Close()
 
     # --- Read Bs->J/psi phi MC ---
-    fin = ROOT.TFile("root://cmseos.fnal.gov//store/user/cmsdas/2025/long_exercises/long-ex-bs-mumu/bspsiphiMc.root")
+    fin = ROOT.TFile.Open(INPUT_PATH + "bspsiphiMc.root")
     tin = fin.Get("bspsiphiMc")
 
     tin.SetBranchAddress("cate", cate_t.data())
@@ -79,7 +80,7 @@ def task_2_5():
     leg1.SetFillStyle(0)
     leg1.SetLineWidth(0)
     leg1.SetHeader("Category %d" % cate)
-    leg1.AddEntry(frame1.findObject("t_rds_mc"),    "Simluation", "EP")
+    leg1.AddEntry(frame1.findObject("t_rds_mc"),    "Simulation", "EP")
     leg1.AddEntry(frame1.findObject("t_pdf_sigmc"), "Fit",        "L")
     leg1.Draw()
 

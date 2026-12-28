@@ -1,4 +1,5 @@
 import ROOT
+from common import INPUT_PATH
 
 def task_2_4():
     cate = 1
@@ -9,7 +10,7 @@ def task_2_4():
     rds_mc   = ROOT.RooDataSet("rds_mc",   "", ROOT.RooArgSet(m))
 
     # --- Read data ---
-    fin = ROOT.TFile("root://cmseos.fnal.gov//store/user/cmsdas/2025/long_exercises/long-ex-bs-mumu/bupsikData.root")
+    fin = ROOT.TFile.Open(INPUT_PATH + "bupsikData.root")
     tin = fin.Get("bupsikData")
 
     cate_t = ROOT.std.vector('unsigned int')(1)
@@ -31,7 +32,7 @@ def task_2_4():
     fin.Close()
 
     # --- Read MC ---
-    fin = ROOT.TFile("root://cmseos.fnal.gov//store/user/cmsdas/2025/long_exercises/long-ex-bs-mumu/bupsikMc.root")
+    fin = ROOT.TFile.Open(INPUT_PATH + "bupsikMc.root")
     tin = fin.Get("bupsikMc")
 
     tin.SetBranchAddress("cate", cate_t.data())
@@ -79,7 +80,7 @@ def task_2_4():
     leg1.SetFillStyle(0)
     leg1.SetLineWidth(0)
     leg1.SetHeader("Category %d" % cate)
-    leg1.AddEntry(frame1.findObject("t_rds_mc"),    "Simluation", "EP")
+    leg1.AddEntry(frame1.findObject("t_rds_mc"),    "Simulation", "EP")
     leg1.AddEntry(frame1.findObject("t_pdf_sigmc"), "Fit",        "L")
     leg1.Draw()
 

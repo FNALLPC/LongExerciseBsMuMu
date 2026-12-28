@@ -1,5 +1,6 @@
 import ROOT
 import math
+from common import INPUT_PATH
 
 def task_3_2():
     cate = 2
@@ -14,7 +15,7 @@ def task_3_2():
     rds_mc = ROOT.RooDataSet("rds_mc", "", ROOT.RooArgSet(m))
     
     # --- Process Data Tree ---
-    fin_data = ROOT.TFile("root://cmseos.fnal.gov//store/user/cmsdas/2025/long_exercises/long-ex-bs-mumu/bspsiphiData.root")
+    fin_data = ROOT.TFile.Open(INPUT_PATH + "bspsiphiData.root")
     tin_data = fin_data.Get("bspsiphiData")
     
     for evt in tin_data:
@@ -30,7 +31,7 @@ def task_3_2():
     fin_data.Close()
     
     # --- Process MC Tree ---
-    fin_mc = ROOT.TFile("root://cmseos.fnal.gov//store/user/cmsdas/2025/long_exercises/long-ex-bs-mumu/bspsiphiMc.root")
+    fin_mc = ROOT.TFile.Open(INPUT_PATH + "bspsiphiMc.root")
     tin_mc = fin_mc.Get("bspsiphiMc")
     
     evtcount = [0, 0]
