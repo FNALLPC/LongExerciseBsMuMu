@@ -6,7 +6,7 @@ from common import N_Categories
 def do_gen_and_fit():
     bdt_min = 0.8
 
-    fin_wspace = ROOT.TFile("wspace.root")
+    fin_wspace = ROOT.TFile.Open("wspace.root")
     wspace     = fin_wspace.Get("wspace")
 
     m    = wspace.var("m")
@@ -17,7 +17,7 @@ def do_gen_and_fit():
     model = ROOT.RooSimultaneous("model", "", cate)
 
     # Main POI: Bs->mumu branching fraction
-    BF_bs = ROOT.RooRealVar("BF_bs", "", 3.57E-9, 0., 3E-8)
+    BF_bs = ROOT.RooRealVar("BF_bs", "", 3.66E-9, 0., 3E-8)
 
     # BF(B+ -> J/psi K+) = (1.010 +- 0.028) E-3 (PDG)
     # BF(J/psi -> mu+mu-) = (5.961 +- 0.033) E-2 (PDG)
@@ -100,7 +100,7 @@ def task_6_3():
         h_error.Fill(res[1])
         h_signif.Fill(res[4])
 
-        pull = res[0] - 3.57E-9
+        pull = res[0] - 3.66E-9
         if pull > 0.:
             pull /= abs(res[3])
         if pull < 0.:

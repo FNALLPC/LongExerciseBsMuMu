@@ -1,10 +1,10 @@
 import ROOT
-from common import N_Categories
+from common import INPUT_PATH, N_Categories
 
 def task_6_5():
     bdt_min = 0.8
 
-    fin_wspace = ROOT.TFile("wspace_constr.root")
+    fin_wspace = ROOT.TFile.Open("wspace_constr.root")
     wspace     = fin_wspace.Get("wspace")
 
     m    = wspace.var("m")
@@ -16,7 +16,7 @@ def task_6_5():
     model = ROOT.RooSimultaneous("model", "", cate)
 
     # Main POI: Bs->mumu branching fraction
-    BF_bs = ROOT.RooRealVar("BF_bs", "", 3.57E-9, 0., 1E-8)
+    BF_bs = ROOT.RooRealVar("BF_bs", "", 3.66E-9, 0., 1E-8)
 
     # BF(B+ -> J/psi K+) = (1.010 +- 0.028) E-3 (PDG)
     # BF(J/psi -> mu+mu-) = (5.961 +- 0.033) E-2 (PDG)
@@ -69,7 +69,7 @@ def task_6_5():
 
     rds_data = ROOT.RooDataSet("rds_data", "", ROOT.RooArgSet(m, cate))
 
-    fin_data = ROOT.TFile("root://cmseos.fnal.gov//store/user/cmsdas/2025/long_exercises/long-ex-bs-mumu/bmmSoup10.root")
+    fin_data = ROOT.TFile.Open(INPUT_PATH + "bmmSoup10.root")
     tin      = fin_data.Get("bmmSoup10_100")
 
     cate_t = ROOT.std.vector('unsigned int')(1)
@@ -89,6 +89,8 @@ def task_6_5():
     model.fitTo(rds_data, ROOT.RooFit.Extended(True), ROOT.RooFit.Minos(ROOT.RooArgSet(BF_bs)),
                 ROOT.RooFit.ExternalConstraints(ROOT.RooArgSet(wspace.pdf("BF_bu_gau"),
                                                                wspace.pdf("fs_over_fu_gau"))))
+
+    print("Fitted BF(Bs->mumu): %.3g  %+.2g  %+.2g  (MINOS)" % (BF_bs.getVal(), BF_bs.getErrorHi(), BF_bs.getErrorLo()))
 
     canvas = ROOT.TCanvas("canvas", "", 1200, 600)
     canvas.Divide(4, 2)
