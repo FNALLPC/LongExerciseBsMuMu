@@ -1,5 +1,5 @@
 import ROOT
-from common import effyield, Eff_bsmmMc, dEff_bsmmMc
+from common import INPUT_PATH, effyield, Eff_bsmmMc, dEff_bsmmMc
 
 def task_4_3():
     cate    = 0
@@ -8,7 +8,7 @@ def task_4_3():
     m   = ROOT.RooRealVar("m", "", 4.9, 5.9)
     rds = ROOT.RooDataSet("rds", "", ROOT.RooArgSet(m))
 
-    fin = ROOT.TFile("root://cmseos.fnal.gov//store/user/cmsdas/2025/long_exercises/long-ex-bs-mumu/bsmmMc.root")
+    fin = ROOT.TFile.Open(INPUT_PATH + "bsmmMc.root")
     tin = fin.Get("bsmmMc")
 
     cate_t = ROOT.std.vector('unsigned int')(1)
@@ -64,7 +64,7 @@ def task_4_3():
     leg.SetFillStyle(0)
     leg.SetLineWidth(0)
     leg.SetHeader("Category %d" % cate)
-    leg.AddEntry(frame.findObject("t_rds"), "Simluation", "EP")
+    leg.AddEntry(frame.findObject("t_rds"), "Simulation", "EP")
     leg.AddEntry(frame.findObject("t_pdf"), "PDF",        "L")
     leg.Draw()
 

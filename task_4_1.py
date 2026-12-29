@@ -1,5 +1,5 @@
 import ROOT
-from common import (effyield, N_Categories,
+from common import (INPUT_PATH, effyield, N_Categories,
                     N_bdmmMc, dN_bdmmMc,
                     N_bstohhMcBg, dN_bstohhMcBg,
                     N_bdtohhMcBg, dN_bdtohhMcBg)
@@ -9,7 +9,6 @@ def task_4_1():
     cate    = 0
     bdt_min = 0.8
 
-    input_path = "root://cmseos.fnal.gov//store/user/cmsdas/2025/long_exercises/long-ex-bs-mumu/"
 
     decay      = []
     yield_     = []
@@ -33,7 +32,7 @@ def task_4_1():
     # First pass: find largest weight across samples
     weight_max = 0.
     for proc in range(len(decay)):
-        fin = ROOT.TFile(input_path + decay[proc] + ".root")
+        fin = ROOT.TFile.Open(INPUT_PATH + decay[proc] + ".root")
         tin = fin.Get(decay[proc])
         n_cate = tin.GetEntries("cate==%d" % cate)
         weight = yield_[proc] / float(n_cate)
@@ -47,14 +46,14 @@ def task_4_1():
     bdt_t  = ROOT.std.vector('float')(1)
 
     for proc in range(len(decay)):
-        fin = ROOT.TFile(input_path + decay[proc] + ".root")
+        fin = ROOT.TFile.Open(INPUT_PATH + decay[proc] + ".root")
         tin = fin.Get(decay[proc])
 
         n_cate     = tin.GetEntries("cate==%d" % cate)
         weight     = yield_[proc]     / float(n_cate)
-        weight_err = yield_err[proc]  / float(n_cate) / weight_max
+        weight_err = yield_err[proc]  / float(n_cate)
 
-        print("weight %g weight_err%g" % (weight, weight_err))
+        print("weight %g weight_err %g" % (weight, weight_err))
 
         tin.SetBranchAddress("cate", cate_t.data())
         tin.SetBranchAddress("m",    m_t.data())
@@ -94,7 +93,7 @@ def task_4_1():
     leg.SetFillStyle(0)
     leg.SetLineWidth(0)
     leg.SetHeader("Category %d" % cate)
-    leg.AddEntry(frame.findObject("t_rds"), "Simluation", "EP")
+    leg.AddEntry(frame.findObject("t_rds"), "Simulation", "EP")
     leg.AddEntry(frame.findObject("t_pdf"), "PDF",        "L")
     leg.Draw()
 

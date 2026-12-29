@@ -1,5 +1,5 @@
 import ROOT
-from common import (effyield,
+from common import (INPUT_PATH, effyield,
                     N_bskmunuMcBg, dN_bskmunuMcBg,
                     N_bdpimunuMcBg, dN_bdpimunuMcBg,
                     N_bdpimumuMcBg, dN_bdpimumuMcBg,
@@ -30,7 +30,7 @@ def task_4_2():
     bdt_t  = ROOT.std.vector('float')(1)
 
     for proc in range(len(decay)):
-        fin = ROOT.TFile("root://cmseos.fnal.gov//store/user/cmsdas/2025/long_exercises/long-ex-bs-mumu/" + decay[proc] + ".root")
+        fin = ROOT.TFile.Open(INPUT_PATH + decay[proc] + ".root")
         tin = fin.Get(decay[proc])
 
         n_cate     = tin.GetEntries("cate==%d" % cate)
@@ -75,7 +75,7 @@ def task_4_2():
     leg.SetFillStyle(0)
     leg.SetLineWidth(0)
     leg.SetHeader("Category %d" % cate)
-    leg.AddEntry(frame.findObject("t_rds"), "Simluation", "EP")
+    leg.AddEntry(frame.findObject("t_rds"), "Simulation", "EP")
     leg.AddEntry(frame.findObject("t_pdf"), "PDF",        "L")
     leg.Draw()
 

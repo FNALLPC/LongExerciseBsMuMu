@@ -1,5 +1,5 @@
 import ROOT
-from common import (effyield, N_Categories,
+from common import (INPUT_PATH, effyield, N_Categories,
                     N_bdmmMc, dN_bdmmMc,
                     N_bstohhMcBg, dN_bstohhMcBg,
                     N_bdtohhMcBg, dN_bdtohhMcBg,
@@ -9,8 +9,6 @@ from common import (effyield, N_Categories,
                     N_bupimumuMcBg, dN_bupimumuMcBg,
                     Eff_bsmmMc, dEff_bsmmMc,
                     Eff_bupsikMc, dEff_bupsikMc)
-
-BASE_URL = "root://cmseos.fnal.gov//store/user/cmsdas/2025/long_exercises/long-ex-bs-mumu/"
 
 
 def build_pdf_peak(wspace, cate, bdt_min):
@@ -37,7 +35,7 @@ def build_pdf_peak(wspace, cate, bdt_min):
 
     weight_max = 0.
     for proc in range(len(decay)):
-        fin = ROOT.TFile(BASE_URL + decay[proc] + ".root")
+        fin = ROOT.TFile.Open(INPUT_PATH + decay[proc] + ".root")
         tin = fin.Get(decay[proc])
         n_cate = tin.GetEntries("cate==%d" % cate)
         weight = yield_[proc] / float(n_cate)
@@ -50,14 +48,14 @@ def build_pdf_peak(wspace, cate, bdt_min):
     bdt_t  = ROOT.std.vector('float')(1)
 
     for proc in range(len(decay)):
-        fin = ROOT.TFile(BASE_URL + decay[proc] + ".root")
+        fin = ROOT.TFile.Open(INPUT_PATH + decay[proc] + ".root")
         tin = fin.Get(decay[proc])
 
         n_cate     = tin.GetEntries("cate==%d" % cate)
         weight     = yield_[proc]    / float(n_cate)
-        weight_err = yield_err[proc] / float(n_cate) / weight_max
+        weight_err = yield_err[proc] / float(n_cate)
 
-        print("weight %g weight_err%g" % (weight, weight_err))
+        print("weight %g weight_err %g" % (weight, weight_err))
 
         tin.SetBranchAddress("cate", cate_t.data())
         tin.SetBranchAddress("m",    m_t.data())
@@ -97,7 +95,7 @@ def build_pdf_peak(wspace, cate, bdt_min):
     leg.SetFillStyle(0)
     leg.SetLineWidth(0)
     leg.SetHeader("Category %d" % cate)
-    leg.AddEntry(frame.findObject("t_rds"), "Simluation", "EP")
+    leg.AddEntry(frame.findObject("t_rds"), "Simulation", "EP")
     leg.AddEntry(frame.findObject("t_pdf"), "PDF",        "L")
     leg.Draw()
 
@@ -133,7 +131,7 @@ def build_pdf_semi(wspace, cate, bdt_min):
     bdt_t  = ROOT.std.vector('float')(1)
 
     for proc in range(len(decay)):
-        fin = ROOT.TFile(BASE_URL + decay[proc] + ".root")
+        fin = ROOT.TFile.Open(INPUT_PATH + decay[proc] + ".root")
         tin = fin.Get(decay[proc])
 
         n_cate     = tin.GetEntries("cate==%d" % cate)
@@ -178,7 +176,7 @@ def build_pdf_semi(wspace, cate, bdt_min):
     leg.SetFillStyle(0)
     leg.SetLineWidth(0)
     leg.SetHeader("Category %d" % cate)
-    leg.AddEntry(frame.findObject("t_rds"), "Simluation", "EP")
+    leg.AddEntry(frame.findObject("t_rds"), "Simulation", "EP")
     leg.AddEntry(frame.findObject("t_pdf"), "PDF",        "L")
     leg.Draw()
 
@@ -196,7 +194,7 @@ def build_pdf_bs(wspace, cate, bdt_min):
     m   = ROOT.RooRealVar("m", "", 4.9, 5.9)
     rds = ROOT.RooDataSet("rds", "", ROOT.RooArgSet(m))
 
-    fin = ROOT.TFile(BASE_URL + "bsmmMc.root")
+    fin = ROOT.TFile.Open(INPUT_PATH + "bsmmMc.root")
     tin = fin.Get("bsmmMc")
 
     cate_t = ROOT.std.vector('unsigned int')(1)
@@ -251,7 +249,7 @@ def build_pdf_bs(wspace, cate, bdt_min):
     leg.SetFillStyle(0)
     leg.SetLineWidth(0)
     leg.SetHeader("Category %d" % cate)
-    leg.AddEntry(frame.findObject("t_rds"), "Simluation", "EP")
+    leg.AddEntry(frame.findObject("t_rds"), "Simulation", "EP")
     leg.AddEntry(frame.findObject("t_pdf"), "PDF",        "L")
     leg.Draw()
 
@@ -277,7 +275,7 @@ def fit_bupsik(wspace, cate, bdt_min):
     rds_data = ROOT.RooDataSet("rds_data", "", ROOT.RooArgSet(m, wgt), "wgt")
     rds_mc   = ROOT.RooDataSet("rds_mc",   "", ROOT.RooArgSet(m))
 
-    fin = ROOT.TFile(BASE_URL + "bupsikData.root")
+    fin = ROOT.TFile.Open(INPUT_PATH + "bupsikData.root")
     tin = fin.Get("bupsikData")
 
     cate_t = ROOT.std.vector('unsigned int')(1)
@@ -297,7 +295,7 @@ def fit_bupsik(wspace, cate, bdt_min):
         rds_data.add(ROOT.RooArgSet(m, wgt), wgt_t[0])
     fin.Close()
 
-    fin = ROOT.TFile(BASE_URL + "bupsikMc.root")
+    fin = ROOT.TFile.Open(INPUT_PATH + "bupsikMc.root")
     tin = fin.Get("bupsikMc")
 
     tin.SetBranchAddress("cate", cate_t.data())
@@ -347,7 +345,7 @@ def fit_bupsik(wspace, cate, bdt_min):
     leg1.SetFillStyle(0)
     leg1.SetLineWidth(0)
     leg1.SetHeader("Category %d" % cate)
-    leg1.AddEntry(frame1.findObject("t_rds_mc"),   "Simluation", "EP")
+    leg1.AddEntry(frame1.findObject("t_rds_mc"),   "Simulation", "EP")
     leg1.AddEntry(frame1.findObject("t_pdf_sigmc"), "Fit",       "L")
     leg1.Draw()
 
@@ -434,7 +432,7 @@ def build_pdf_comb(wspace, cate, bdt_min):
     comb_B2 = ROOT.RooFormulaVar("comb_B2_%d" % cate, "", "1.-@0", ROOT.RooArgList(comb_B1))
     pdf     = ROOT.RooBernstein("pdf_comb_%d" % cate, "", m, ROOT.RooArgList(comb_B1, comb_B2))
 
-    fin = ROOT.TFile(BASE_URL + "bmmData-blind.root")
+    fin = ROOT.TFile.Open(INPUT_PATH + "bmmData-blind.root")
     tin = fin.Get("bmmData")
 
     N_comb_guess = float(tin.GetEntries("cate==%d&&bdt>%g&&m>5.45" % (cate, bdt_min)))
